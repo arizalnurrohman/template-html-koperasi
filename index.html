@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard - SIMASENA</title>
+    <link rel="icon" type="image/png" href="https://esidang-training.bkn.go.id/favicon-siasn.png">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style-dashboard.css">
+</head>
+<body>
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay d-lg-none" id="sidebarOverlay" style="display: none;"></div>
+    
+    <!-- Sidebar -->
+    <aside class="sidebar custom-scrollbar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-primary">SIMA</span><span class="logo-magenta">SENA</span>
+            </div>
+        </div>
+        
+        <nav class="px-3 py-4 flex-grow-1 overflow-auto">
+            <!-- Dashboard Menu - Aktif -->
+            <a href="dashboard.html" class="nav-item mb-1 active">
+                <i class="bi bi-grid nav-icon"></i>
+                <span class="truncate">Dashboard</span>
+            </a>
+            
+            <div class="nav-divider my-2"></div>
+            
+            <!-- Penandatangan Menu -->
+            <div class="mb-2">
+                <button class="collapsible-btn" type="button" data-bs-toggle="collapse" data-bs-target="#penandatanganMenu" aria-expanded="false">
+                    <div class="d-flex align-items-center gap-3">
+                        <i class="bi bi-pencil-square nav-icon"></i>
+                        <span class="truncate">Penandatangan</span>
+                    </div>
+                    <i class="bi bi-chevron-right chevron-icon"></i>
+                </button>
+                
+                <div class="collapse" id="penandatanganMenu">
+                    <div class="collapsible-content mt-1">
+                        <a href="#" class="sub-nav-item mb-1">
+                            <span class="sub-nav-dot"></span>
+                            <span class="truncate">Tanda Tangan</span>
+                        </a>
+                        <a href="#" class="sub-nav-item mb-1">
+                            <span class="sub-nav-dot"></span>
+                            <span class="truncate">Monitoring TTE</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pemaraf Menu -->
+            <div class="mb-2">
+                <button class="collapsible-btn" type="button" data-bs-toggle="collapse" data-bs-target="#pemarafMenu" aria-expanded="false">
+                    <div class="d-flex align-items-center gap-3">
+                        <i class="bi bi-check-circle nav-icon"></i>
+                        <span class="truncate">Pemaraf</span>
+                    </div>
+                    <i class="bi bi-chevron-right chevron-icon"></i>
+                </button>
+                
+                <div class="collapse" id="pemarafMenu">
+                    <div class="collapsible-content mt-1">
+                        <a href="#" class="sub-nav-item mb-1">
+                            <span class="sub-nav-dot"></span>
+                            <span class="truncate">Paraf Resume</span>
+                        </a>
+                        <a href="#" class="sub-nav-item mb-1">
+                            <span class="sub-nav-dot"></span>
+                            <span class="truncate">Monitoring Paraf</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Persidangan Menu -->
+            <div class="mb-2">
+                <button class="collapsible-btn" type="button" data-bs-toggle="collapse" data-bs-target="#persidanganMenu" aria-expanded="false">
+                    <div class="d-flex align-items-center gap-3">
+                        <i class="bi bi-files nav-icon"></i>
+                        <span class="truncate">Persidangan</span>
+                    </div>
+                    <i class="bi bi-chevron-right chevron-icon"></i>
+                </button>
+                
+                <div class="collapse" id="persidanganMenu">
+                    <div class="collapsible-content mt-1">
+                        <a href="masa-sidang-boostrap.html" class="sub-nav-item mb-1">
+                            <span class="sub-nav-dot"></span>
+                            <span class="truncate">Masa Sidang</span>
+                        </a>
+                        <a href="#" class="sub-nav-item mb-1">
+                            <span class="sub-nav-dot"></span>
+                            <span class="truncate">Buat Berita Acara</span>
+                        </a>
+                        <a href="#" class="sub-nav-item mb-1">
+                            <span class="sub-nav-dot"></span>
+                            <span class="truncate">Monitoring Sidang</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tim Teknis Menu -->
+            <div class="mb-2">
+                <button class="collapsible-btn" type="button" data-bs-toggle="collapse" data-bs-target="#timTeknisMenu" aria-expanded="true">
+                    <div class="d-flex align-items-center gap-3">
+                        <i class="bi bi-gear nav-icon"></i>
+                        <span class="truncate">Tim Teknis</span>
+                    </div>
+                    <i class="bi bi-chevron-right chevron-icon"></i>
+                </button>
+                
+                <div class="collapse show" id="timTeknisMenu">
+                    <div class="collapsible-content mt-1">
+                        <a href="validasi-pra-sidang.html" class="sub-nav-item mb-1">
+                            <span class="sub-nav-dot"></span>
+                            <span class="truncate">Validasi Pra-Sidang</span>
+                        </a>
+                        <a href="#" class="sub-nav-item mb-1">
+                            <span class="sub-nav-dot"></span>
+                            <span class="truncate">QA Resume</span>
+                        </a>
+                        <a href="#" class="sub-nav-item mb-1">
+                            <span class="sub-nav-dot"></span>
+                            <span class="truncate">Monitoring Progres</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nav-divider my-4"></div>
+            
+            <a href="#" class="nav-item mb-1">
+                <i class="bi bi-house nav-icon"></i>
+                <span class="truncate">Undangan Sidang</span>
+            </a>
+            
+            <a href="#" class="nav-item mb-1">
+                <i class="bi bi-people nav-icon"></i>
+                <span class="truncate">Manajemen Pengguna</span>
+            </a>
+        </nav>
+        
+        <div class="p-4 border-top border-slate-100">
+            <p class="text-xs text-center text-slate-400 mb-0">© 2026 BKN</p>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <div class="main-content main-content-expanded" id="mainContent">
+        <header class="main-header">
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn p-2 ms-n2 text-slate-500 hover-bg-slate-100" id="sidebarToggle">
+                    <i class="bi bi-list" style="font-size: 1.5rem;"></i>
+                </button>
+                
+                <h1 class="h5 fw-bold text-slate-800 d-none d-md-block mb-0">Dashboard</h1>
+            </div>
+            
+            <div class="d-flex align-items-center gap-3">
+                <!-- Date Display -->
+                <div class="d-none d-md-block">
+                    <div class="text-end">
+                        <p class="mb-0 small fw-bold text-slate-800" id="currentDate"></p>
+                        <p class="mb-0 x-small fw-medium text-slate-500" id="currentTime"></p>
+                    </div>
+                </div>
+                
+                <!-- Font Size Controls -->
+                <div class="font-size-controls">
+                    <button class="font-size-btn" id="decreaseFont" disabled>
+                        <i class="bi bi-dash-lg"></i>
+                    </button>
+                    <div class="font-size-display" id="fontSizeDisplay">100%</div>
+                    <button class="font-size-btn" id="increaseFont">
+                        <i class="bi bi-plus-lg"></i>
+                    </button>
+                </div>
+                
+                <div class="vr d-none d-sm-block mx-1 h-8"></div>
+                
+                <!-- User Profile -->
+                <div class="dropdown">
+                    <button class="user-profile-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <div class="d-none d-md-block text-end">
+                            <p class="mb-0 small fw-bold text-slate-800">Yuka</p>
+                            <p class="mb-0 x-small fw-medium text-slate-500">Administrator</p>
+                        </div>
+                        <div class="user-avatar">YD</div>
+                    </button>
+                    
+                    <ul class="dropdown-menu dropdown-menu-end mt-2 py-2 shadow border border-slate-100 rounded-xl">
+                        <li class="d-md-none px-3 py-2 border-bottom border-slate-100 bg-slate-50">
+                            <p class="mb-0 small fw-bold text-slate-800">Yuka</p>
+                            <p class="mb-0 x-small text-slate-500">Administrator</p>
+                        </li>
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center gap-3 py-2" href="#">
+                                <i class="bi bi-person-circle text-slate-400"></i>
+                                Profil Saya
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center gap-3 py-2" href="/pindah-layanan">
+                                <i class="bi bi-arrow-left-right text-slate-400"></i>
+                                Pindah Layanan
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center gap-3 py-2" href="#">
+                                <i class="bi bi-box-arrow-right text-slate-400"></i>
+                                Keluar
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+        
+        <main class="main-container custom-scrollbar">
+            <!-- Welcome Banner -->
+            <div class="welcome-banner mb-4">
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <div class="card border-0 bg-gradient-magenta text-white shadow-sm">
+                            <div class="card-body p-4">
+                                <div class="row align-items-center">
+                                    <div class="col-md-8">
+                                        <h2 class="h4 fw-bold mb-2">Selamat Datang, Yuka!</h2>
+                                        <p class="mb-0 opacity-90">Anda login sebagai Administrator. Sistem telah memproses <span class="fw-bold">148 usulan</span> hari ini.</p>
+                                    </div>
+                                    <div class="col-md-4 text-end d-none d-md-block">
+                                        <i class="bi bi-graph-up-arrow display-4 opacity-75"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-0 bg-white shadow-sm h-100">
+                            <div class="card-body p-4 d-flex flex-column justify-content-center">
+                                <div class="d-flex align-items-center">
+                                    <div class="rounded-circle bg-magenta-100 p-3 me-3">
+                                        <i class="bi bi-calendar-check text-magenta-500 fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="h5 fw-bold text-slate-800 mb-0" id="todayCount">0</h3>
+                                        <p class="text-slate-500 small mb-0">Usulan Hari Ini</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Statistik Overview -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h3 class="h5 fw-bold text-slate-800 mb-3">Statistik Overview</h3>
+                </div>
+                
+                <!-- Stat Card 1 -->
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="card border-0 bg-white shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div class="rounded bg-primary-100 p-2">
+                                    <i class="bi bi-file-earmark-check text-primary-600 fs-5"></i>
+                                </div>
+                                <span class="badge bg-success bg-opacity-10 text-success fw-semibold">+12%</span>
+                            </div>
+                            <h3 class="h4 fw-bold text-slate-800 mb-1" id="totalValidasi">0</h3>
+                            <p class="text-slate-500 small mb-0">Total Validasi</p>
+                            <div class="mt-2">
+                                <span class="text-success small fw-semibold">
+                                    <i class="bi bi-arrow-up-right"></i> 24 dari kemarin
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Stat Card 2 -->
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="card border-0 bg-white shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div class="rounded bg-emerald-100 p-2">
+                                    <i class="bi bi-check-circle-fill text-emerald-600 fs-5"></i>
+                                </div>
+                                <span class="badge bg-success bg-opacity-10 text-success fw-semibold">+8%</span>
+                            </div>
+                            <h3 class="h4 fw-bold text-slate-800 mb-1" id="validCompleted">0</h3>
+                            <p class="text-slate-500 small mb-0">Valid Selesai</p>
+                            <div class="mt-2">
+                                <span class="text-success small fw-semibold">
+                                    <i class="bi bi-arrow-up-right"></i> 18 dari kemarin
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Stat Card 3 -->
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="card border-0 bg-white shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div class="rounded bg-amber-100 p-2">
+                                    <i class="bi bi-clock-history text-amber-600 fs-5"></i>
+                                </div>
+                                <span class="badge bg-danger bg-opacity-10 text-danger fw-semibold">-5%</span>
+                            </div>
+                            <h3 class="h4 fw-bold text-slate-800 mb-1" id="pendingCount">0</h3>
+                            <p class="text-slate-500 small mb-0">Menunggu Validasi</p>
+                            <div class="mt-2">
+                                <span class="text-danger small fw-semibold">
+                                    <i class="bi bi-arrow-down-right"></i> 3 dari kemarin
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Stat Card 4 -->
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="card border-0 bg-white shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div class="rounded bg-red-100 p-2">
+                                    <i class="bi bi-exclamation-circle-fill text-red-600 fs-5"></i>
+                                </div>
+                                <span class="badge bg-warning bg-opacity-10 text-warning fw-semibold">+15%</span>
+                            </div>
+                            <h3 class="h4 fw-bold text-slate-800 mb-1" id="revisionCount">0</h3>
+                            <p class="text-slate-500 small mb-0">Perlu Revisi</p>
+                            <div class="mt-2">
+                                <span class="text-warning small fw-semibold">
+                                    <i class="bi bi-arrow-up-right"></i> 9 dari kemarin
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Charts Section -->
+            <div class="row mb-4">
+                <!-- Chart 1: Tren Bulanan -->
+                <div class="col-lg-8 mb-4">
+                    <div class="card border-0 bg-white shadow-sm h-100">
+                        <div class="card-header bg-white border-0 py-3">
+                            <h4 class="h6 fw-bold text-slate-800 mb-0">Tren Validasi Bulanan</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="monthlyChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Chart 2: Distribusi Kategori -->
+                <div class="col-lg-4 mb-4">
+                    <div class="card border-0 bg-white shadow-sm h-100">
+                        <div class="card-header bg-white border-0 py-3">
+                            <h4 class="h6 fw-bold text-slate-800 mb-0">Distribusi Kategori</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="categoryChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Activity & Quick Actions -->
+            <div class="row mb-4">
+                <!-- Recent Activity -->
+                <div class="col-lg-8 mb-4">
+                    <div class="card border-0 bg-white shadow-sm h-100">
+                        <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center">
+                            <h4 class="h6 fw-bold text-slate-800 mb-0">Aktivitas Terbaru</h4>
+                            <a href="#" class="text-magenta-500 small fw-semibold text-decoration-none">Lihat Semua</a>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th class="border-0 ps-4">Pegawai</th>
+                                            <th class="border-0">Aktivitas</th>
+                                            <th class="border-0">Waktu</th>
+                                            <th class="border-0 pe-4 text-end">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="activityTable">
+                                        <!-- Data akan diisi oleh JavaScript -->
+                                        <tr>
+                                            <td colspan="4" class="text-center py-5">
+                                                <div class="spinner-border text-primary" role="status">
+                                                    <span class="visually-hidden">Loading...</span>
+                                                </div>
+                                                <p class="mt-2 text-slate-500">Memuat aktivitas...</p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="col-lg-4 mb-4">
+                    <div class="card border-0 bg-white shadow-sm h-100">
+                        <div class="card-header bg-white border-0 py-3">
+                            <h4 class="h6 fw-bold text-slate-800 mb-0">Aksi Cepat</h4>
+                        </div>
+                        <div class="card-body p-3">
+                            <div class="d-grid gap-2">
+                                <a href="index.html" class="btn btn-magenta d-flex align-items-center justify-content-between py-3">
+                                    <span>
+                                        <i class="bi bi-clipboard-check me-2"></i>
+                                        Validasi Pra Sidang
+                                    </span>
+                                    <i class="bi bi-arrow-right-short"></i>
+                                </a>
+                                
+                                <button class="btn btn-outline-primary d-flex align-items-center justify-content-between py-3">
+                                    <span>
+                                        <i class="bi bi-file-earmark-plus me-2"></i>
+                                        Buat Laporan
+                                    </span>
+                                    <i class="bi bi-arrow-right-short"></i>
+                                </button>
+                                
+                                <button class="btn btn-outline-success d-flex align-items-center justify-content-between py-3">
+                                    <span>
+                                        <i class="bi bi-download me-2"></i>
+                                        Export Data
+                                    </span>
+                                    <i class="bi bi-arrow-right-short"></i>
+                                </button>
+                                
+                                <button class="btn btn-outline-warning d-flex align-items-center justify-content-between py-3">
+                                    <span>
+                                        <i class="bi bi-bell me-2"></i>
+                                        Pengaturan Notifikasi
+                                    </span>
+                                    <i class="bi bi-arrow-right-short"></i>
+                                </button>
+                                
+                                <button class="btn btn-outline-info d-flex align-items-center justify-content-between py-3">
+                                    <span>
+                                        <i class="bi bi-people me-2"></i>
+                                        Manajemen Tim
+                                    </span>
+                                    <i class="bi bi-arrow-right-short"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Performance & Notifications -->
+            <div class="row">
+                <!-- Performance -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card border-0 bg-white shadow-sm h-100">
+                        <div class="card-header bg-white border-0 py-3">
+                            <h4 class="h6 fw-bold text-slate-800 mb-0">Kinerja Tim</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="me-3">
+                                            <div class="rounded-circle bg-magenta-500 text-white d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                                                <i class="bi bi-person-fill"></i>
+                                            </div>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <h5 class="mb-0 fw-bold">Yuka</h5>
+                                            <p class="mb-0 text-slate-500 small">Administrator</p>
+                                        </div>
+                                        <div class="text-end">
+                                            <span class="badge bg-magenta-500">98%</span>
+                                        </div>
+                                    </div>
+                                    <div class="progress mb-4" style="height: 8px;">
+                                        <div class="progress-bar bg-magenta-500" role="progressbar" style="width: 98%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="me-3">
+                                            <div class="rounded-circle bg-primary-500 text-white d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                                                <i class="bi bi-person-fill"></i>
+                                            </div>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <h5 class="mb-0 fw-bold">Budi Santoso</h5>
+                                            <p class="mb-0 text-slate-500 small">Validator</p>
+                                        </div>
+                                        <div class="text-end">
+                                            <span class="badge bg-primary-500">85%</span>
+                                        </div>
+                                    </div>
+                                    <div class="progress mb-4" style="height: 8px;">
+                                        <div class="progress-bar bg-primary-500" role="progressbar" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <div class="d-flex align-items-center">
+                                        <div class="me-3">
+                                            <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                                                <i class="bi bi-person-fill"></i>
+                                            </div>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <h5 class="mb-0 fw-bold">Siti Rahayu</h5>
+                                            <p class="mb-0 text-slate-500 small">Manager</p>
+                                        </div>
+                                        <div class="text-end">
+                                            <span class="badge bg-success">92%</span>
+                                        </div>
+                                    </div>
+                                    <div class="progress" style="height: 8px;">
+                                        <div class="progress-bar bg-success" role="progressbar" style="width: 92%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Notifications -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card border-0 bg-white shadow-sm h-100">
+                        <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center">
+                            <h4 class="h6 fw-bold text-slate-800 mb-0">Notifikasi</h4>
+                            <span class="badge bg-magenta-500" id="notificationCount">0</span>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="list-group list-group-flush">
+                                <!-- Notifikasi akan diisi oleh JavaScript -->
+                                <div class="list-group-item border-0 text-center py-5">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <p class="mt-2 text-slate-500">Memuat notifikasi...</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0 py-3">
+                            <a href="#" class="text-magenta-500 small fw-semibold text-decoration-none d-flex align-items-center">
+                                <i class="bi bi-bell me-2"></i>
+                                Pengaturan Notifikasi
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="dashboard-script.js"></script>
+</body>
+</html>

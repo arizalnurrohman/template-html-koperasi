@@ -1,0 +1,94 @@
+/* Dashboard Specific Styles */
+.welcome-banner .bg-gradient-magenta {
+    background: linear-gradient(135deg, var(--magenta-500), var(--primary-600));
+}
+
+.btn-magenta {
+    background-color: var(--magenta-500);
+    border-color: var(--magenta-500);
+    color: white;
+}
+
+.btn-magenta:hover {
+    background-color: var(--magenta-600);
+    border-color: var(--magenta-600);
+    color: white;
+}
+
+.bg-magenta-500 {
+    background-color: var(--magenta-500) !important;
+}
+
+.text-magenta-500 {
+    color: var(--magenta-500) !important;
+}
+
+/* Chart styles */
+.chart-container {
+    position: relative;
+}
+
+/* Progress bar styles */
+.progress {
+    background-color: var(--slate-100);
+    border-radius: 10px;
+}
+
+.progress-bar {
+    border-radius: 10px;
+}
+
+/* Notification styles */
+.list-group-item {
+    transition: background-color 0.2s;
+}
+
+.list-group-item:hover {
+    background-color: var(--slate-50);
+}
+
+/* Stat card hover effects */
+.card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* Quick action buttons */
+.btn-outline-primary, .btn-outline-success, .btn-outline-warning, .btn-outline-info {
+    transition: all 0.2s;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-500);
+    color: white;
+}
+
+.btn-outline-success:hover {
+    background-color: var(--emerald-500);
+    color: white;
+}
+
+.btn-outline-warning:hover {
+    background-color: var(--amber-500);
+    color: white;
+}
+
+.btn-outline-info:hover {
+    background-color: var(--blue-500);
+    color: white;
+}
+
+/* Responsive adjustments for dashboard */
+@media (max-width: 768px) {
+    .welcome-banner .col-md-8, .welcome-banner .col-md-4 {
+        margin-bottom: 1rem;
+    }
+    
+    .chart-container {
+        height: 250px !important;
+    }
+}

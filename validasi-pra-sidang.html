@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Validasi Pra Sidang - simesena</title>
+    <link rel="icon" type="image/png" href="https://esidang-training.bkn.go.id/favicon-siasn.png">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay d-lg-none" id="sidebarOverlay" style="display: none;"></div>
+    
+    <!-- Sidebar -->
+    <aside class="sidebar custom-scrollbar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-primary">SIMA</span><span class="logo-magenta">SENA</span>
+            </div>
+        </div>
+        
+        <nav class="px-3 py-4 flex-grow-1 overflow-auto">
+            <a href="/admin/dashboard" class="nav-item mb-1">
+                <i class="bi bi-grid nav-icon"></i>
+                <span class="truncate">Dashboard</span>
+            </a>
+            
+            <div class="nav-divider my-2"></div>
+            
+            <!-- Penandatangan Menu -->
+            <div class="mb-2">
+                <button class="collapsible-btn" type="button" data-bs-toggle="collapse" data-bs-target="#penandatanganMenu" aria-expanded="false">
+                    <div class="d-flex align-items-center gap-3">
+                        <i class="bi bi-pencil-square nav-icon"></i>
+                        <span class="truncate">Penandatangan</span>
+                    </div>
+                    <i class="bi bi-chevron-right chevron-icon"></i>
+                </button>
+                
+                <div class="collapse" id="penandatanganMenu">
+                    <div class="collapsible-content mt-1">
+                        <a href="/admin/penandatangan/daftar" class="sub-nav-item mb-1">
+                            <span class="sub-nav-dot"></span>
+                            <span class="truncate">Tanda Tangan</span>
+                        </a>
+                        <a href="/admin/penandatangan/monitoring" class="sub-nav-item mb-1">
+                            <span class="sub-nav-dot"></span>
+                            <span class="truncate">Monitoring TTE</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pemaraf Menu -->
+            <div class="mb-2">
+                <button class="collapsible-btn" type="button" data-bs-toggle="collapse" data-bs-target="#pemarafMenu" aria-expanded="false">
+                    <div class="d-flex align-items-center gap-3">
+                        <i class="bi bi-check-circle nav-icon"></i>
+                        <span class="truncate">Pemaraf</span>
+                    </div>
+                    <i class="bi bi-chevron-right chevron-icon"></i>
+                </button>
+                
+                <div class="collapse" id="pemarafMenu">
+                    <div class="collapsible-content mt-1">
+                        <a href="/admin/pemaraf/resume" class="sub-nav-item mb-1">
+                            <span class="sub-nav-dot"></span>
+                            <span class="truncate">Paraf Resume</span>
+                        </a>
+                        <a href="/admin/pemaraf/monitoring" class="sub-nav-item mb-1">
+                            <span class="sub-nav-dot"></span>
+                            <span class="truncate">Monitoring Paraf</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Persidangan Menu -->
+            <div class="mb-2">
+                <button class="collapsible-btn" type="button" data-bs-toggle="collapse" data-bs-target="#persidanganMenu" aria-expanded="false">
+                    <div class="d-flex align-items-center gap-3">
+                        <i class="bi bi-files nav-icon"></i>
+                        <span class="truncate">Persidangan</span>
+                    </div>
+                    <i class="bi bi-chevron-right chevron-icon"></i>
+                </button>
+                
+                <div class="collapse" id="persidanganMenu">
+                    <div class="collapsible-content mt-1">
+                        <a href="/admin/qa/reviu" class="sub-nav-item mb-1">
+                            <span class="sub-nav-dot"></span>
+                            <span class="truncate">Masa Sidang</span>
+                        </a>
+                        <a href="/admin/qa/ba" class="sub-nav-item mb-1">
+                            <span class="sub-nav-dot"></span>
+                            <span class="truncate">Buat Berita Acara</span>
+                        </a>
+                        <a href="/admin/qa/monitor" class="sub-nav-item mb-1">
+                            <span class="sub-nav-dot"></span>
+                            <span class="truncate">Monitoring Sidang</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tim Teknis Menu -->
+            <div class="mb-2">
+                <button class="collapsible-btn" type="button" data-bs-toggle="collapse" data-bs-target="#timTeknisMenu" aria-expanded="true">
+                    <div class="d-flex align-items-center gap-3">
+                        <i class="bi bi-gear nav-icon"></i>
+                        <span class="truncate">Tim Teknis</span>
+                    </div>
+                    <i class="bi bi-chevron-right chevron-icon"></i>
+                </button>
+                
+                <div class="collapse show" id="timTeknisMenu">
+                    <div class="collapsible-content mt-1">
+                        <a href="/admin/teknis/usulan" class="sub-nav-item mb-1 active">
+                            <span class="sub-nav-dot"></span>
+                            <span class="truncate">Validasi Pra-Sidang</span>
+                        </a>
+                        <a href="/admin/teknis/ba-sidang" class="sub-nav-item mb-1">
+                            <span class="sub-nav-dot"></span>
+                            <span class="truncate">QA Resume</span>
+                        </a>
+                        <a href="/admin/teknis/monitoring" class="sub-nav-item mb-1">
+                            <span class="sub-nav-dot"></span>
+                            <span class="truncate">Monitoring Progres</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nav-divider my-4"></div>
+            
+            <a href="/admin/undangan" class="nav-item mb-1">
+                <i class="bi bi-house nav-icon"></i>
+                <span class="truncate">Undangan Sidang</span>
+            </a>
+            
+            <a href="/admin/users" class="nav-item mb-1">
+                <i class="bi bi-people nav-icon"></i>
+                <span class="truncate">Manajemen Pengguna</span>
+            </a>
+        </nav>
+        
+        <div class="p-4 border-top border-slate-100">
+            <p class="text-xs text-center text-slate-400 mb-0">© 2026 BKN</p>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <div class="main-content main-content-expanded" id="mainContent">
+        <header class="main-header">
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn p-2 ms-n2 text-slate-500 hover-bg-slate-100" id="sidebarToggle">
+                    <i class="bi bi-list" style="font-size: 1.5rem;"></i>
+                </button>
+                
+                <h1 class="h5 fw-bold text-slate-800 d-none d-md-block mb-0">Validasi Teknis</h1>
+            </div>
+            
+            <div class="d-flex align-items-center gap-3">
+                <!-- Font Size Controls -->
+                <div class="font-size-controls">
+                    <button class="font-size-btn" id="decreaseFont" disabled>
+                        <i class="bi bi-dash-lg"></i>
+                    </button>
+                    <div class="font-size-display" id="fontSizeDisplay">100%</div>
+                    <button class="font-size-btn" id="increaseFont">
+                        <i class="bi bi-plus-lg"></i>
+                    </button>
+                </div>
+                
+                <div class="vr d-none d-sm-block mx-1 h-8"></div>
+                
+                <!-- User Profile -->
+                <div class="dropdown">
+                    <button class="user-profile-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <div class="d-none d-md-block text-end">
+                            <p class="mb-0 small fw-bold text-slate-800">Yuka</p>
+                            <p class="mb-0 x-small fw-medium text-slate-500">Administrator</p>
+                        </div>
+                        <div class="user-avatar">YD</div>
+                    </button>
+                    
+                    <ul class="dropdown-menu dropdown-menu-end mt-2 py-2 shadow border border-slate-100 rounded-xl">
+                        <li class="d-md-none px-3 py-2 border-bottom border-slate-100 bg-slate-50">
+                            <p class="mb-0 small fw-bold text-slate-800">Yuka</p>
+                            <p class="mb-0 x-small text-slate-500">Administrator</p>
+                        </li>
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center gap-3 py-2" href="/pindah-layanan">
+                                <i class="bi bi-arrow-left-right text-slate-400"></i>
+                                Pindah Layanan
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+        
+        <main class="main-container custom-scrollbar">
+            <!-- Breadcrumb -->
+            <nav aria-label="breadcrumb" class="mb-3">
+                <ol class="breadcrumb small fw-medium">
+                    <li class="breadcrumb-item"><a href="#" class="text-slate-500 text-decoration-none">Teknis</a></li>
+                    <li class="breadcrumb-item active text-primary-600">Validasi Pra Sidang</li>
+                </ol>
+            </nav>
+            
+            <!-- Main Table Section -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>Validasi Pra Sidang</h2>
+                    <p>Verifikasi kelayakan berkas dan jadwal sidang pegawai.</p>
+                </div>
+                
+                <div class="table-filter-bar">
+                    <button id="sinkronisasiBtn" class="btn btn-primary d-flex align-items-center gap-2 shadow-sm">
+                        <i class="bi bi-arrow-repeat" id="syncIcon"></i>
+                        <span id="syncText">Sinkronisasi SIASN</span>
+                    </button>
+                    
+                    <div class="search-box">
+                        <i class="bi bi-search search-icon"></i>
+                        <input type="text" class="form-control ps-5" id="searchInput" placeholder="Cari Pegawai, Instansi...">
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="w-16">No</th>
+                                <th scope="col" class="sortable" data-sort="name">
+                                    <div class="d-flex align-items-center gap-1">
+                                        Pegawai
+                                        <i class="bi bi-arrow-down-up text-slate-400"></i>
+                                    </div>
+                                </th>
+                                <th scope="col" class="sortable" data-sort="date_received">
+                                    <div class="d-flex align-items-center gap-1">
+                                        Tgl Diterima
+                                        <i class="bi bi-arrow-down-up text-slate-400"></i>
+                                    </div>
+                                </th>
+                                <th scope="col" class="sortable" data-sort="agency">
+                                    <div class="d-flex align-items-center gap-1">
+                                        Instansi
+                                        <i class="bi bi-arrow-down-up text-slate-400"></i>
+                                    </div>
+                                </th>
+                                <th scope="col" class="sortable" data-sort="service">
+                                    <div class="d-flex align-items-center gap-1">
+                                        Kategori
+                                        <i class="bi bi-arrow-down-up text-slate-400"></i>
+                                    </div>
+                                </th>
+                                <th scope="col" class="sortable text-center" data-sort="status">
+                                    <div class="d-flex align-items-center justify-content-center gap-1">
+                                        Status
+                                        <i class="bi bi-arrow-down-up text-slate-400"></i>
+                                    </div>
+                                </th>
+                                <th scope="col" class="sortable" data-sort="validator">
+                                    <div class="d-flex align-items-center gap-1">
+                                        Validator
+                                        <i class="bi bi-arrow-down-up text-slate-400"></i>
+                                    </div>
+                                </th>
+                                <th scope="col" class="text-end">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Data will be loaded here via JavaScript -->
+                            <tr id="loadingRow">
+                                <td colspan="8" class="text-center py-12">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <p class="mt-2 text-slate-500">Memuat data...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="pagination-container">
+                    <div class="d-flex align-items-center gap-3 text-slate-600">
+                        <span class="x-small fw-bold text-slate-500">Baris:</span>
+                        <select class="form-select form-select-sm w-auto" id="rowsPerPage">
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                            <option value="all">Semua</option>
+                        </select>
+                    </div>
+                    
+                    <div class="d-flex align-items-center gap-2" id="paginationControls">
+                        <!-- Pagination will be generated here -->
+                    </div>
+                    
+                    <div class="x-small fw-bold text-slate-500" id="totalItems">
+                        Total: <span id="totalCount">0</span> Data
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Validation Modal -->
+    <div class="validation-modal" id="validationModal" style="display: none;">
+        <div class="modal-header-sticky">
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn p-2 text-slate-500 hover-bg-slate-100 rounded-circle" id="closeModalBtn">
+                    <i class="bi bi-arrow-left" style="font-size: 1.5rem;"></i>
+                </button>
+                <h2 class="h5 fw-bold text-slate-800 mb-0">Detail Validasi</h2>
+            </div>
+            <div class="d-flex gap-3">
+                <button class="btn btn-outline-secondary fw-bold" id="closeModalBtn2">Tutup</button>
+                <button class="btn btn-primary fw-bold shadow">Validasi</button>
+            </div>
+        </div>
+        
+        <div class="modal-body">
+            <!-- Modal content will be loaded here via JavaScript -->
+            <div id="modalContent">
+                <div class="text-center py-12">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2 text-slate-500">Memuat detail validasi...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Data Dummy -->
+    <script src="data.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
